@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary palette – Deep Indigo -->
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#1A237E</color>
+    <color name="colorPrimaryVariant">#303F9F</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnPrimaryLight">#C5CAE9</color>
+
+    <!-- Accent – Teal -->
+    <color name="colorAccent">#009688</color>
+    <color name="colorAccentDark">#00796B</color>
+    <color name="colorOnAccent">#FFFFFF</color>
+
+    <!-- Background & surface -->
+    <color name="colorBackground">#F5F5F5</color>
+    <color name="colorSurface">#FFFFFF</color>
+
+    <!-- Text -->
+    <color name="colorTextPrimary">#212121</color>
+    <color name="colorTextSecondary">#757575</color>
+
+    <!-- Priority colours -->
+    <color name="priorityHigh">#EF5350</color>
+    <color name="priorityMedium">#FFA726</color>
+    <color name="priorityLow">#66BB6A</color>
+
+    <!-- Course badge background -->
+    <color name="courseBadgeBackground">#3F51B5</color>
+</resources>

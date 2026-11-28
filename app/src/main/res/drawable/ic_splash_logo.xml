@@ -1,0 +1,56 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- White Circular Badge Background -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,10 A50,50 0 1,1 59.9,10 Z" />
+
+    <!-- Soft Accent Ring Border -->
+    <path
+        android:strokeColor="#009688"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:pathData="M60,14 A46,46 0 1,1 59.9,14 Z" />
+
+    <!-- Graduation Mortarboard Cap (Deep Indigo) -->
+    <path
+        android:fillColor="#1A237E"
+        android:pathData="M60,30 L25,48 L60,66 L95,48 Z" />
+
+    <!-- Cap Base / Skullcap -->
+    <path
+        android:fillColor="#283593"
+        android:pathData="M38,55 L38,68 C38,76 60,82 60,82 C60,82 82,76 82,68 L82,55 L60,66 Z" />
+
+    <!-- Tassel String and Hanging Knot (Amber Gold) -->
+    <path
+        android:strokeColor="#FFB300"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M60,48 Q78,52 82,62 L82,78" />
+
+    <path
+        android:fillColor="#FFA000"
+        android:pathData="M78,78 L86,78 L84,86 L80,86 Z" />
+
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M60,45 A3,3 0 1,1 59.9,45 Z" />
+
+    <!-- Open Book / Pages at the bottom (Teal) -->
+    <path
+        android:fillColor="#00796B"
+        android:pathData="M32,84 Q46,78 60,83 Q74,78 88,84 L88,96 Q74,90 60,95 Q46,90 32,96 Z" />
+    <path
+        android:fillColor="#4DB6AC"
+        android:pathData="M35,86 Q47,81 59,85 L59,94 Q47,89 35,93 Z" />
+    <path
+        android:fillColor="#80CBC4"
+        android:pathData="M61,85 Q73,81 85,86 L85,93 Q73,89 61,94 Z" />
+
+</vector>
