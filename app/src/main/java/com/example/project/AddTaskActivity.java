@@ -99,7 +99,6 @@ public class AddTaskActivity extends AppCompatActivity {
             return;
         }
 
-        // Build task and insert
         Task task = new Task();
         task.setTitle(title);
         task.setCourseCode(courseCode);
@@ -112,7 +111,7 @@ public class AddTaskActivity extends AppCompatActivity {
         if (rowId > 0) {
             Toast.makeText(this,
                     "Task \"" + title + "\" saved successfully!", Toast.LENGTH_SHORT).show();
-            finish();   // return to previous screen
+            finish();
         } else {
             Toast.makeText(this,
                     "Failed to save task. Please try again.", Toast.LENGTH_SHORT).show();

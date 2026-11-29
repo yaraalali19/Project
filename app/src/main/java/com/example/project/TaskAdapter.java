@@ -15,10 +15,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * TaskAdapter – binds Task data to RecyclerView item views using TaskViewHolder.
- * Fulfills the project requirement for RecyclerView, Adapter, and ViewHolder.
- */
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
     private final Context context;
@@ -57,7 +53,6 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         holder.tvPriority.setTextColor(color);
         holder.viewPriorityBar.setBackgroundColor(color);
 
-        // Click row to open TaskDetailActivity with task ID and title
         holder.cardItem.setOnClickListener(v -> {
             int pos = holder.getBindingAdapterPosition();
             if (pos != RecyclerView.NO_POSITION && pos < taskList.size()) {

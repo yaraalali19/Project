@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--  DashboardActivity layout  -->
+
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,28 +9,9 @@
     android:background="@color/colorBackground"
     tools:context=".DashboardActivity">
 
-    <!-- AppBar -->
-    <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/app_bar_dashboard"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
-
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbar_dashboard"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@color/colorPrimary"
-            app:title="@string/dashboard_title"
-            app:titleTextColor="@color/colorOnPrimary" />
-
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <!-- Scrollable body -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -38,7 +19,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Greeting header -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -56,16 +36,12 @@
                 android:textColor="@color/colorTextSecondary"
                 android:layout_marginBottom="20dp" />
 
-            <!-- ═══════════════════════════════
-                 Summary Stats Row
-                 ═══════════════════════════════ -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginBottom="20dp">
 
-                <!-- Total Tasks Card -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -100,7 +76,6 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- High Priority Card -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -136,7 +111,6 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Upcoming Card -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -173,9 +147,6 @@
 
             </LinearLayout>
 
-            <!-- ═══════════════════════════════
-                 Quick Actions Section
-                 ═══════════════════════════════ -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -185,7 +156,6 @@
                 android:textColor="@color/colorPrimaryDark"
                 android:layout_marginBottom="12dp" />
 
-            <!-- View All Tasks -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_view_tasks"
                 android:layout_width="match_parent"
@@ -197,7 +167,6 @@
                 app:cornerRadius="12dp"
                 app:icon="@android:drawable/ic_menu_agenda" />
 
-            <!-- Add New Task -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_add_task"
                 android:layout_width="match_parent"
@@ -209,7 +178,6 @@
                 app:cornerRadius="12dp"
                 app:icon="@android:drawable/ic_input_add" />
 
-            <!-- StudyFlow info card -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -12,7 +12,6 @@ import androidx.fragment.app.DialogFragment;
 public class DeleteConfirmDialogFragment extends DialogFragment {
 
     public interface OnDeleteConfirmedListener {
-        /** Called when the user taps "Delete" in the confirmation dialog. */
         void onDeleteConfirmed(long taskId);
     }
 

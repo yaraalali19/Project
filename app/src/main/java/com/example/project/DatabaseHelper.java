@@ -180,10 +180,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return count;
     }
 
-    // ------------------------------------------------------------------ //
-    //  Private helpers
-    // ------------------------------------------------------------------ //
-
     private void insertSample(SQLiteDatabase db,
                                String title, String course,
                                String dueDate, String priority, String notes) {

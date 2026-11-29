@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--  TaskDetailActivity layout – full task details inside a TableLayout  -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -15,7 +14,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Header banner card -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -50,7 +48,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Detail card with TableLayout -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -74,13 +71,11 @@
                     android:textColor="@color/colorPrimaryDark"
                     android:layout_marginBottom="16dp" />
 
-                <!-- TableLayout for structured details -->
                 <TableLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:stretchColumns="1">
 
-                    <!-- Row 1: Course -->
                     <TableRow android:layout_marginBottom="12dp">
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -113,7 +108,6 @@
                             tools:text="CS475" />
                     </TableRow>
 
-                    <!-- Divider -->
                     <TableRow>
                         <View
                             android:layout_width="match_parent"
@@ -123,7 +117,6 @@
                             android:layout_marginBottom="12dp" />
                     </TableRow>
 
-                    <!-- Row 2: Due Date -->
                     <TableRow android:layout_marginBottom="12dp">
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -156,7 +149,6 @@
                             tools:text="2026-12-05" />
                     </TableRow>
 
-                    <!-- Divider -->
                     <TableRow>
                         <View
                             android:layout_width="match_parent"
@@ -166,7 +158,6 @@
                             android:layout_marginBottom="12dp" />
                     </TableRow>
 
-                    <!-- Row 3: Priority -->
                     <TableRow android:layout_marginBottom="12dp">
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -203,7 +194,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Notes card -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -238,7 +228,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Edit Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_edit_task"
             android:layout_width="match_parent"
@@ -251,7 +240,6 @@
             android:layout_marginBottom="12dp"
             app:icon="@android:drawable/ic_menu_edit" />
 
-        <!-- Delete Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_delete_task"
             android:layout_width="match_parent"

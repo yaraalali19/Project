@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -32,7 +33,6 @@ public class TaskListActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_task_list);
 
-        // Enable back arrow
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle("All Tasks");
@@ -45,7 +45,6 @@ public class TaskListActivity extends AppCompatActivity {
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // Initialize adapter immediately so it is never null during restore
         allTasks = new java.util.ArrayList<>();
         adapter  = new TaskAdapter(this, allTasks);
         recyclerView.setAdapter(adapter);
@@ -54,15 +53,23 @@ public class TaskListActivity extends AppCompatActivity {
         fabAdd.setOnClickListener(v ->
                 startActivity(new Intent(this, AddTaskActivity.class)));
 
-        // Live search as the user types
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void afterTextChanged(Editable s) {}
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                performSearch(s.toString().trim());
+                performSearch(s.toString().trim(), false);
             }
+        });
+
+        // Show summary Toast only when the user presses the keyboard Search action
+        etSearch.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                performSearch(etSearch.getText().toString().trim(), true);
+                return true;
+            }
+            return false;
         });
 
         loadTasks();
@@ -71,7 +78,13 @@ public class TaskListActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        loadTasks();
+        allTasks = dbHelper.getAllTasks();
+        String q = etSearch.getText().toString().trim();
+        if (q.isEmpty()) {
+            loadTasks();
+        } else {
+            performSearch(q, false);
+        }
     }
 
     private void loadTasks() {
@@ -82,16 +95,18 @@ public class TaskListActivity extends AppCompatActivity {
         updateResultCount(allTasks != null ? allTasks.size() : 0);
     }
 
-    private void performSearch(String query) {
+    private void performSearch(String query, boolean showToast) {
         if (adapter == null) return;
         List<Task> results;
         if (query.isEmpty()) {
             results = (allTasks != null) ? allTasks : dbHelper.getAllTasks();
         } else {
             results = dbHelper.searchTasks(query);
-            Toast.makeText(this,
-                    results.size() + " result(s) found for \"" + query + "\"",
-                    Toast.LENGTH_SHORT).show();
+            if (showToast) {
+                Toast.makeText(this,
+                        results.size() + " result(s) found for \"" + query + "\"",
+                        Toast.LENGTH_SHORT).show();
+            }
         }
         adapter.updateList(results);
         updateResultCount(results != null ? results.size() : 0);

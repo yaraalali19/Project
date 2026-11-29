@@ -23,7 +23,6 @@ public class TaskDetailActivity extends AppCompatActivity
     private DatabaseHelper dbHelper;
     private long           taskId;
 
-    // Detail TextViews (inside TableLayout rows)
     private TextView tvDetailTitle;
     private TextView tvDetailCourse;
     private TextView tvDetailDueDate;
@@ -43,7 +42,6 @@ public class TaskDetailActivity extends AppCompatActivity
 
         dbHelper = new DatabaseHelper(this);
 
-        // Retrieve extras from Intent
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
             taskId = extras.getLong(EXTRA_TASK_ID, -1);
@@ -53,7 +51,6 @@ public class TaskDetailActivity extends AppCompatActivity
             }
         }
 
-        // Bind views
         tvDetailTitle    = findViewById(R.id.tv_detail_title);
         tvDetailCourse   = findViewById(R.id.tv_detail_course);
         tvDetailDueDate  = findViewById(R.id.tv_detail_due_date);
@@ -62,10 +59,8 @@ public class TaskDetailActivity extends AppCompatActivity
         btnEdit          = findViewById(R.id.btn_edit_task);
         btnDelete        = findViewById(R.id.btn_delete_task);
 
-        // Load task from database
         loadTask();
 
-        // Edit button opens EditTaskActivity
         btnEdit.setOnClickListener(v -> {
             if (taskId > 0) {
                 Intent editIntent = new Intent(this, EditTaskActivity.class);
@@ -74,7 +69,6 @@ public class TaskDetailActivity extends AppCompatActivity
             }
         });
 
-        // Delete button opens confirmation dialog
         btnDelete.setOnClickListener(v -> {
             if (taskId > 0) {
                 DeleteConfirmDialogFragment dialog =
@@ -101,13 +95,15 @@ public class TaskDetailActivity extends AppCompatActivity
         }
 
         tvDetailTitle.setText(task.getTitle());
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(task.getTitle());
+        }
         tvDetailCourse.setText(task.getCourseCode() != null ? task.getCourseCode() : "—");
         tvDetailDueDate.setText(task.getDueDate() != null ? task.getDueDate() : "—");
 
         String priority = task.getPriority() != null ? task.getPriority() : "Medium";
         tvDetailPriority.setText(priority);
 
-        // Colour-code priority text
         int colour;
         switch (priority) {
             case "High":   colour = Color.parseColor(COLOR_HIGH);   break;
@@ -120,9 +116,6 @@ public class TaskDetailActivity extends AppCompatActivity
         tvDetailNotes.setText((notes != null && !notes.isEmpty()) ? notes : "No additional notes.");
     }
 
-    // ------------------------------------------------------------------ //
-    //  DeleteConfirmDialogFragment.OnDeleteConfirmedListener
-    // ------------------------------------------------------------------ //
 
     @Override
     public void onDeleteConfirmed(long id) {

@@ -1,20 +1,13 @@
 package com.example.project;
 
-/**
- * Task model class representing an academic task / assignment / exam.
- */
 public class Task {
 
     private long id;
     private String title;
     private String courseCode;
     private String dueDate;
-    private String priority;   // "High", "Medium", "Low"
+    private String priority;
     private String notes;
-
-    // ------------------------------------------------------------------ //
-    //  Constructors
-    // ------------------------------------------------------------------ //
 
     public Task() {}
 
@@ -28,9 +21,6 @@ public class Task {
         this.notes      = notes;
     }
 
-    // ------------------------------------------------------------------ //
-    //  Getters & Setters
-    // ------------------------------------------------------------------ //
 
     public long getId()                  { return id; }
     public void setId(long id)           { this.id = id; }

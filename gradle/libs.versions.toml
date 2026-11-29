@@ -1,5 +1,5 @@
 [versions]
-agp = "9.5.2"
+agp = "9.5.3"
 cardview = "1.0.0"
 fragment = "1.6.2"
 junit = "4.13.2"

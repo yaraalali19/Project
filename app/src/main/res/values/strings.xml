@@ -7,15 +7,12 @@
     <string name="task_list_title">All Tasks</string>
     <string name="add_task_title">Add New Task</string>
     <string name="task_detail_title">Task Detail</string>
-    <!-- Splash -->
     <string name="splash_tagline">Plan Smart. Study Smarter.</string>
     <string name="get_started">Get Started</string>
 
-    <!-- Dashboard -->
     <string name="dashboard_greeting">Good day, Student!</string>
     <string name="dashboard_subtitle">Here\'s your academic overview</string>
 
-    <!-- Buttons -->
     <string name="btn_view_all_tasks">View All Tasks</string>
     <string name="btn_add_new_task">Add New Task</string>
     <string name="btn_edit_task">Edit Task</string>
@@ -23,10 +20,8 @@
     <string name="btn_save_task">Save Task</string>
     <string name="btn_delete_task">Delete Task</string>
 
-    <!-- Search -->
     <string name="search_hint">Search by title or course code…</string>
 
-    <!-- Priority options array -->
     <string-array name="priority_options">
         <item>High</item>
         <item>Medium</item>
