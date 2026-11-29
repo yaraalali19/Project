@@ -63,7 +63,6 @@ public class TaskListActivity extends AppCompatActivity {
             }
         });
 
-        // Show summary Toast only when the user presses the keyboard Search action
         etSearch.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 performSearch(etSearch.getText().toString().trim(), true);

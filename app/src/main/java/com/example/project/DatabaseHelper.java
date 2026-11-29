@@ -76,9 +76,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return tasks;
     }
 
-    /**
-     * SEARCH tasks by title or course_code (case-insensitive LIKE).
-     */
     public List<Task> searchTasks(String query) {
         List<Task> tasks = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
@@ -97,7 +94,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return tasks;
     }
 
-    /** SELECT a single task by id. */
     public Task getTaskById(long id) {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.query(TABLE_TASKS, null,
@@ -112,7 +108,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return task;
     }
 
-    /** UPDATE an existing task; returns number of rows affected. */
     public int updateTask(Task task) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv  = taskToContentValues(task);
@@ -122,7 +117,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return rows;
     }
 
-    /** DELETE a task by id; returns number of rows affected. */
     public int deleteTask(long id) {
         SQLiteDatabase db = this.getWritableDatabase();
         int rows = db.delete(TABLE_TASKS, COL_ID + " = ?",
@@ -131,7 +125,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return rows;
     }
 
-    /** Count of all tasks. */
     public int getTaskCount() {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_TASKS, null);
@@ -145,7 +138,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return count;
     }
 
-    /** Count of High-priority tasks. */
     public int getHighPriorityCount() {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery(
@@ -161,10 +153,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return count;
     }
 
-    /**
-     * Tasks due within the next 7 days (including today).
-     * Relies on ISO-8601 date strings (YYYY-MM-DD) for lexicographic comparison.
-     */
     public int getUpcomingCount() {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery(
