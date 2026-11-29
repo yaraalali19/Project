@@ -14,7 +14,7 @@
         <item name="actionBarStyle">@style/StudyHelper.ActionBar</item>
     </style>
 
-    <style name="Theme.StudyFlow.Splash" parent="Theme.StudyHelper">
+    <style name="Theme.StudyHelper.Splash" parent="Theme.StudyHelper">
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
         <item name="android:windowFullscreen">true</item>
